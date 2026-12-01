@@ -9,7 +9,7 @@ jobs:
     needs: ["go"]
     steps:
       - uses: actions/checkout@v7
-      - uses: jdx/mise-action@v5.2.4
+      - uses: jdx/mise-action@v5.3.0
 
       - name: Build
         run: mise run build
