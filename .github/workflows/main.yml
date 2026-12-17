@@ -5,13 +5,44 @@ on: [push]
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     env:
       CGO_ENABLED: "0"
-    outputs:
-      filename: ${{ steps.filename.outputs.filename }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: jdx/mise-action@v5.2.4
+      # Tests, lint and the static binary, all via mise. Pinned to the Incus
+      # host's platform for the image below.
       - run: mise run build
+        env:
+          GOOS: linux
+          GOARCH: amd64
+
+      # Every push builds the image so PRs catch Docker failures; only main
+      # logs in and pushes.
+      - uses: docker/setup-buildx-action@v3
+      - if: github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/taiidani/guess-my-word
+          tags: |
+            type=raw,value=latest
+            type=sha,format=long,prefix=
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/Dockerfile
+          platforms: linux/amd64
+          push: ${{ github.ref == 'refs/heads/main' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
