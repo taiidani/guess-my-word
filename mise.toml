@@ -5,7 +5,7 @@ DEV = "true"
 
 [tools]
 nodejs = "26.5.0"
-golang = "1.25.1"
+golang = "1.27"
 "go:honnef.co/go/tools/cmd/staticcheck" = 'latest'
 
 [vars]
