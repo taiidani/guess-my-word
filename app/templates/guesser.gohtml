@@ -24,7 +24,6 @@
                 <wa-input
                     id="guess-input"
                     name="word"
-                    size="l"
                     placeholder="{{ if $commonGuess }}Starts with '{{ $commonGuess }}'{{ else }}Enter a word here{{ end }}"
                     autocomplete="off"
                     autocorrect="off"
@@ -36,7 +35,7 @@
                     <wa-icon slot="start" name="arrows-up-down"></wa-icon>
                 </wa-input>
 
-                <wa-button type="submit" variant="brand" size="l" class="guess-submit-btn">
+                <wa-button type="submit" variant="brand" class="guess-submit-btn">
                     <wa-icon slot="start" name="question"></wa-icon>
                     Guess
                 </wa-button>
