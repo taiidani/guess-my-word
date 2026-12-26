@@ -1,34 +1,45 @@
 {{ template "header.gohtml" . }}
 
-<section id="app">
+<section id="app" class="game-stack">
     {{ if and .Session .Session.Current.Stale }}
-        <div class="snackbar fill active top">
-            <form method="POST" action="/reset">
-                <nav>
-                    <span class="max">✨ A new word is available!</span>
-                    <button type="submit"><i>play_arrow</i> Start guessing</button>
-                </nav>
+        <wa-callout variant="brand" class="stale-callout">
+            <wa-icon slot="icon" name="sparkles"></wa-icon>
+            <form method="POST" action="/reset" class="stale-banner">
+                <span><strong>A new word is available!</strong> Ready for today's challenge?</span>
+                <wa-button type="submit" variant="brand" size="small">
+                    <wa-icon slot="start" name="play"></wa-icon>
+                    Start guessing
+                </wa-button>
             </form>
-        </div>
+        </wa-callout>
     {{ end }}
 
-    <article class="{{ if eq .Mode "hard" }}tertiary-container{{end}}">
-        <p>
-            {{ if eq .Mode "hard" }}
-            This is a <strong>challenging</strong> mode.
-            It uses the entire Scrabble dictionary as its word list, including plurals and different tenses.
-            It is not recommended for new players!
-            {{ else }}
-            This application hosts a daily word game.
-            Guessing using the form below will place your guess above or below the box based on its place in the alphabet relative to today's word.
-            Every day a new word will become guessable. Good luck!
-            {{ end }}
-        </p>
-    </article>
+    <section class="hero-bar">
+        <div class="hero-bar__copy">
+            <h1 class="hero-bar__title">
+                {{ if eq .Mode "hard" }}
+                    <span>Hard Mode</span>
+                    <wa-badge variant="danger" pill>Scrabble Dictionary</wa-badge>
+                {{ else }}
+                    <span>Daily Word Challenge</span>
+                    <wa-badge variant="brand" pill>Binary Search</wa-badge>
+                {{ end }}
+            </h1>
+            <p>
+                {{ if eq .Mode "hard" }}
+                    This is a <strong>challenging</strong> mode using the entire Scrabble dictionary, including plurals and different tenses. Not recommended for new players!
+                {{ else }}
+                    Guess today's secret word. Each guess lands above or below the box based on its alphabetical position relative to the target. Good luck!
+                {{ end }}
+            </p>
+        </div>
+    </section>
 
-    <article id="guesser" class="blur">
-        {{ template "guesser.gohtml" .Guesser }}
-    </article>
+    <wa-card class="glass-card">
+        <div id="guesser" class="guesser-board">
+            {{ template "guesser.gohtml" .Guesser }}
+        </div>
+    </wa-card>
 </section>
 
 {{ template "footer.gohtml" . }}

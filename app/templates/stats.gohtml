@@ -1,35 +1,61 @@
 {{ template "header.gohtml" . }}
 
-<section>
-    <article class="blur list-default">
-        <h3>Default</h3>
+<section class="stats-section">
+    <wa-card class="glass-card list-default">
+        <div slot="header" class="card-header">
+            <h2 class="card-header__title">
+                <wa-icon name="trophy"></wa-icon>
+                <span>Default Mode</span>
+            </h2>
+            <wa-badge variant="brand" pill>Daily</wa-badge>
+        </div>
 
-        <div class="grid">
-            <div class="s6 yesterday">
-                <h4><i>history</i> Yesterday's Stats</h4>
+        <div class="stats-columns">
+            <div class="stats-panel yesterday">
+                <h3 class="stats-panel__title">
+                    <wa-icon name="clock-rotate-left"></wa-icon>
+                    <span>Yesterday's Stats</span>
+                </h3>
                 {{ template "stats_block.gohtml" .Yesterday }}
             </div>
-            <div class="s6 today">
-                <h4><i>bar_chart</i> Today's Stats</h4>
+
+            <div class="stats-panel today">
+                <h3 class="stats-panel__title">
+                    <wa-icon name="chart-column"></wa-icon>
+                    <span>Today's Stats</span>
+                </h3>
                 {{ template "stats_block.gohtml" .Today }}
             </div>
         </div>
-    </article>
+    </wa-card>
 
-    <article class="blur list-hard">
-        <h3>Hard</h3>
+    <wa-card class="glass-card list-hard">
+        <div slot="header" class="card-header">
+            <h2 class="card-header__title">
+                <wa-icon name="fire"></wa-icon>
+                <span>Hard Mode</span>
+            </h2>
+            <wa-badge variant="danger" pill>Scrabble</wa-badge>
+        </div>
 
-        <div class="grid">
-            <div class="s6 yesterday">
-                <h4><i>history</i> Yesterday's Stats</h4>
+        <div class="stats-columns">
+            <div class="stats-panel yesterday">
+                <h3 class="stats-panel__title">
+                    <wa-icon name="clock-rotate-left"></wa-icon>
+                    <span>Yesterday's Stats</span>
+                </h3>
                 {{ template "stats_block.gohtml" .YesterdayHard }}
             </div>
-            <div class="s6 today">
-                <h4><i>bar_chart</i> Today's Stats</h4>
+
+            <div class="stats-panel today">
+                <h3 class="stats-panel__title">
+                    <wa-icon name="chart-column"></wa-icon>
+                    <span>Today's Stats</span>
+                </h3>
                 {{ template "stats_block.gohtml" .TodayHard }}
             </div>
         </div>
-    </article>
+    </wa-card>
 </section>
 
 {{ template "footer.gohtml" . }}

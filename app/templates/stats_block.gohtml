@@ -1,6 +1,20 @@
-<div>
-    <div><strong>Completions:</strong> {{ .Completions }}</div>
-    <div><strong>Best Run:</strong> {{ .BestRun }}</div>
-    <div><strong>Average Run:</strong> {{ .AvgRun }}</div>
-    {{ if .Word }} <div><strong>Word:</strong> {{ .Word }}</div>{{ end }}
+<div class="stat-grid">
+    <div class="stat-tile">
+        <span class="stat-tile__value">{{ .Completions }}</span>
+        <span class="stat-tile__label">Completions</span>
+    </div>
+    <div class="stat-tile">
+        <span class="stat-tile__value">{{ .BestRun }}</span>
+        <span class="stat-tile__label">Best Run</span>
+    </div>
+    <div class="stat-tile">
+        <span class="stat-tile__value">{{ .AvgRun }}</span>
+        <span class="stat-tile__label">Average</span>
+    </div>
 </div>
+{{ if .Word }}
+    <div class="stat-word-banner">
+        <span class="stat-word-banner__label">Word</span>
+        <span class="stat-word-banner__word">{{ .Word }}</span>
+    </div>
+{{ end }}

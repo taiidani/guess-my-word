@@ -1,7 +1,26 @@
 {{ template "header.gohtml" . }}
 
-<article class="blur">
-    <strong>Error: {{ . }}</strong>
-</article>
+<div class="centered-shell">
+    <wa-card class="glass-card centered-card">
+        <div slot="header" class="card-header">
+            <h1 class="card-header__title">
+                <wa-icon name="triangle-exclamation"></wa-icon>
+                <span>Something went wrong</span>
+            </h1>
+        </div>
+
+        <wa-callout variant="danger">
+            <wa-icon slot="icon" name="circle-exclamation"></wa-icon>
+            <span>Error: {{ .Message }}</span>
+        </wa-callout>
+
+        <div slot="footer">
+            <wa-button href="/" variant="brand" size="small">
+                <wa-icon slot="start" name="house"></wa-icon>
+                Back to Home
+            </wa-button>
+        </div>
+    </wa-card>
+</div>
 
 {{ template "footer.gohtml" . }}

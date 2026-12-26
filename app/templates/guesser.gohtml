@@ -3,82 +3,101 @@
 {{ $length := 0 }}
 {{ if .Session.Before }}{{ $length = len (slice .Session.Before 1) }}{{ end }}
 
-<ul class="list border before">
-  {{ range $i, $el := .Session.Before }}
-    <li class="guess {{ if eq $i ($length) }}primary{{ else }}tertiary{{ end }}">
-      <i>keyboard_arrow_down</i> <span>{{ . }}</span>
-    </li>
-  {{ else }}
-    <li class="guess no-guesses tertiary round">
-      <span>No guesses before the word</span>
-    </li>
-  {{ end }}
+<ul class="guess-list before">
+    {{ range $i, $el := .Session.Before }}
+        <li class="guess {{ if eq $i ($length) }}primary{{ else }}tertiary{{ end }}">
+            <wa-icon name="arrow-down" aria-hidden="true"></wa-icon>
+            <span>{{ . }}</span>
+        </li>
+    {{ else }}
+        <li class="guess no-guesses">
+            <span>No guesses before the word</span>
+        </li>
+    {{ end }}
 </ul>
 
 {{ if not .Session.Answer }}
-  <form id="guess-form" method="POST" action="/guess" hx-post="/guess" hx-target="#guesser" hx-indicator=".htmx-indicator">
-      {{ $commonGuess := .Session.CommonGuessPrefix }}
-      <nav>
-        <div class="field border prefix label max">
-            <i class="front">vertical_align_center</i>
-            <input
-                id="guess-input"
-                name="word"
-                placeholder="{{ if $commonGuess }}Starts with '{{ $commonGuess }}'{{ else }}Enter a word here{{ end }}"
-                autocomplete="off"
-                autocorrect="off"
-                autocapitalize="off"
-                spellcheck="off"
-                aria-describedby="invalid-helper"
-            />
-            <label>{{ if $commonGuess }}Starts with '{{ $commonGuess }}'{{ else }}Enter a word here{{ end }}</label>
-        </div>
+    <div class="guess-slot">
+        <form id="guess-form" method="POST" action="/guess" hx-post="/guess" hx-target="#guesser" hx-indicator=".htmx-indicator">
+            {{ $commonGuess := .Session.CommonGuessPrefix }}
+            <div class="guess-form__row">
+                <wa-input
+                    id="guess-input"
+                    name="word"
+                    size="large"
+                    placeholder="{{ if $commonGuess }}Starts with '{{ $commonGuess }}'{{ else }}Enter a word here{{ end }}"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    aria-label="Enter a word"
+                    aria-describedby="invalid-helper"
+                >
+                    <wa-icon slot="start" name="arrows-up-down"></wa-icon>
+                </wa-input>
 
-        <button type="submit" class="ripple"><i>question_mark</i> Guess</button>
-      </nav>
-      <article id="invalid-helper" class="hide error bold"></article>
-  </form>
+                <wa-button type="submit" variant="brand" size="large" class="guess-submit-btn">
+                    <wa-icon slot="start" name="paper-plane"></wa-icon>
+                    Guess
+                </wa-button>
+            </div>
 
-    {{ if and (gt .Session.GuessCount 15) }}
-        <form method="GET" action="/hint" hx-get="/hint">
-            <button class="secondary ripple" type="submit"><i>help</i> Need a hint?</button>
+            <wa-callout id="invalid-helper" variant="danger" size="small" class="hide">
+                <wa-icon slot="icon" name="triangle-exclamation"></wa-icon>
+                <span id="invalid-helper-text"></span>
+            </wa-callout>
         </form>
-    {{ end }}
 
+        {{ if gt .Session.GuessCount 15 }}
+            <div class="hint-row">
+                <form method="GET" action="/hint" hx-get="/hint" hx-swap="outerHTML">
+                    <wa-button variant="neutral" appearance="outlined" size="small" type="submit">
+                        <wa-icon slot="start" name="lightbulb"></wa-icon>
+                        Need a hint?
+                    </wa-button>
+                </form>
+            </div>
+        {{ end }}
+    </div>
 {{ else }}
-<article id="guess-result" class="fill">
-    <p>
-      🎉 You guessed "{{ .Session.Answer }}" correctly with
-      <strong>{{ .Session.GuessCount }} tries</strong>.
-    </p>
+    <div id="guess-result" class="win-card">
+        <p class="win-card__headline">
+            🎉 You guessed "<span class="win-card__word">{{ .Session.Answer }}</span>" correctly with
+            <strong>{{ .Session.GuessCount }} tries</strong>!
+        </p>
 
-    <p>
-      {{ if eq .Session.GuessCount .Stats.BestRun }}🏆{{ end }}
-      The best attempt took <strong>{{ .Stats.BestRun }} tries</strong>.
-      {{ if eq .Session.GuessCount .Stats.BestRun }}Great job, you're the best run today!
-      {{ end }}
-    </p>
+        <p class="win-card__meta">
+            {{ if eq .Session.GuessCount .Stats.BestRun }}🏆{{ end }}
+            The best attempt took <strong>{{ .Stats.BestRun }} tries</strong>.
+            {{ if eq .Session.GuessCount .Stats.BestRun }}
+                Great job, you're the best run today!
+            {{ end }}
+        </p>
 
-    <p>
-      📊 See the <a href="/stats">Stats</a> page for more information!
-    </p>
+        {{ if not .Session.Stale }}
+            <p class="win-card__meta">
+                ⏳ Come back in <strong>{{ .Session.RemainingTime }}</strong> for another word!
+            </p>
+        {{ end }}
 
-    <p>
-      {{ if not .Session.Stale }}
-      ⏳ Come back in {{ .Session.RemainingTime }} for another word!
-      {{ end }}
-    </p>
-</article>
+        <div class="win-card__actions">
+            <wa-button href="/stats" variant="brand" size="small">
+                <wa-icon slot="start" name="chart-column"></wa-icon>
+                View Stats
+            </wa-button>
+        </div>
+    </div>
 {{ end }}
 
-<ul class="list border after">
-  {{ range $i, $em := .Session.After }}
-  <li class="guess {{ if not $i }}primary{{ else }}tertiary{{ end }}">
-      <i>keyboard_arrow_up</i> <span>{{ . }}</span>
-  </li>
-  {{ else }}
-  <li class="guess no-guesses tertiary round">
-    <span>No guesses after the word</span>
-  </li>
-  {{ end }}
+<ul class="guess-list after">
+    {{ range $i, $em := .Session.After }}
+        <li class="guess {{ if not $i }}primary{{ else }}tertiary{{ end }}">
+            <wa-icon name="arrow-up" aria-hidden="true"></wa-icon>
+            <span>{{ . }}</span>
+        </li>
+    {{ else }}
+        <li class="guess no-guesses">
+            <span>No guesses after the word</span>
+        </li>
+    {{ end }}
 </ul>
