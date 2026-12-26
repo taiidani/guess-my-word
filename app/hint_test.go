@@ -140,7 +140,7 @@ func Test_HintHandler(t *testing.T) {
 			router.ServeHTTP(w, req)
 
 			got := w.Body.String()
-			want := `<wa-callout variant="warning" size="small"><wa-icon slot="icon" name="lightbulb"></wa-icon> ` + tt.want + `</wa-callout>
+			want := `<wa-callout variant="warning" size="s"><wa-icon slot="icon" name="lightbulb"></wa-icon> ` + tt.want + `</wa-callout>
 `
 
 			if !reflect.DeepEqual(got, want) {

@@ -34,7 +34,7 @@ class GmwThemeToggle extends HTMLElement {
   render() {
     const meta = THEME_META[this.mode];
     this.innerHTML = `
-      <wa-button appearance="plain" size="small" aria-label="${meta.label}" title="${meta.label}">
+      <wa-button appearance="plain" size="s" aria-label="${meta.label}" title="${meta.label}">
         <wa-icon name="${meta.icon}" label="${meta.label}"></wa-icon>
       </wa-button>
     `;
@@ -52,7 +52,7 @@ function showToast(message, variant = "danger") {
 
   const callout = document.createElement("wa-callout");
   callout.setAttribute("variant", variant);
-  callout.setAttribute("size", "small");
+  callout.setAttribute("size", "s");
 
   const icon = document.createElement("wa-icon");
   icon.setAttribute("slot", "icon");
@@ -80,6 +80,14 @@ document.addEventListener("click", (evt) => {
   }
 });
 
+// Blur <wa-input> before HTMX swaps so HTMX's synchronous focus restoration
+// doesn't call WaInput.focus() before the swapped element's shadow DOM renders.
+document.addEventListener("htmx:beforeSwap", () => {
+  if (document.activeElement?.tagName === "WA-INPUT") {
+    document.activeElement.blur();
+  }
+});
+
 // Focus guess input once Web Awesome finishes rendering its shadow DOM
 async function focusGuessInput() {
   const input = document.getElementById("guess-input");
@@ -99,23 +107,13 @@ async function focusGuessInput() {
   });
 }
 
-function clearHtmxIndicators() {
-  document.querySelectorAll(".htmx-indicator.htmx-request").forEach((el) => {
-    el.classList.remove("htmx-request");
-  });
-}
-
-// Focus guess input and clear any stuck loading indicators after HTMX swaps
+// Focus guess input after HTMX swaps
 document.addEventListener("htmx:afterSwap", () => {
-  clearHtmxIndicators();
   focusGuessInput();
 });
 
-document.addEventListener("htmx:afterSettle", clearHtmxIndicators);
-
 // Handle HTMX response errors
 document.addEventListener("htmx:responseError", (evt) => {
-  clearHtmxIndicators();
   if (evt.detail?.elt?.id !== "guess-form") {
     const detail = evt.detail?.xhr?.statusText || "Request failed";
     showToast(`Error: ${detail}`);

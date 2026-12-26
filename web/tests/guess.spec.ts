@@ -16,7 +16,7 @@ test("guesses the default word", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/Guess My Word/);
 
-  const lWordEntry = page.getByPlaceholder("Enter a word here");
+  const lWordEntry = page.locator("#guess-input input");
   const lGuessBefore = page.locator(".before");
   const lGuessAfter = page.locator(".after");
 
@@ -64,7 +64,7 @@ test("guesses the hard word", async ({ page }) => {
   await page.goto("/mode/hard");
   await expect(page).toHaveTitle(/Guess My Word/);
 
-  const lWordEntry = page.getByPlaceholder("Enter a word here");
+  const lWordEntry = page.locator("#guess-input input");
   const lGuessBefore = page.locator(".before");
   const lGuessAfter = page.locator(".after");
 
