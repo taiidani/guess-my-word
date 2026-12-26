@@ -82,8 +82,8 @@ document.addEventListener("click", (evt) => {
 
 // Blur <wa-input> before HTMX swaps so HTMX's synchronous focus restoration
 // doesn't call WaInput.focus() before the swapped element's shadow DOM renders.
-document.addEventListener("htmx:beforeSwap", () => {
-  if (document.activeElement?.tagName === "WA-INPUT") {
+document.addEventListener("htmx:beforeSwap", (evt) => {
+  if (evt.detail?.shouldSwap && document.activeElement?.tagName === "WA-INPUT") {
     document.activeElement.blur();
   }
 });
@@ -127,6 +127,9 @@ document.addEventListener("htmx:responseError", (evt) => {
   if (input) {
     input.setAttribute("aria-invalid", "true");
     input.classList.add("guess-input--invalid");
+    if (typeof input.focus === "function") {
+      input.focus();
+    }
   }
   if (helperText) {
     helperText.textContent = evt.detail.xhr.responseText;
