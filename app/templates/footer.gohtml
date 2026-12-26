@@ -1,14 +1,18 @@
     </main>
 
-    <footer class="fill">
-      <nav>
-        <span class="max">© 2026 Ryan Nixon</span>
-        <button class="transparent"><a href="https://github.com/taiidani/guess-my-word" alt="View on GitHub"><i>code</i></button>
-      </nav>
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <span>© 2026 Ryan Nixon</span>
+            <wa-button appearance="plain" size="small" href="https://github.com/taiidani/guess-my-word" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub">
+                <wa-icon name="github" family="brands" label="GitHub"></wa-icon>
+            </wa-button>
+        </div>
     </footer>
 
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
     <script src="https://unpkg.com/htmx.org@2.0.0" integrity="sha384-wS5l5IKJBvK6sPTKa2WZ1js3d947pvWXbPJ1OmWfEuxLgeHcEbjUUA5i9V5ZkpCw" crossorigin="anonymous"></script>
-    <script type="text/javascript" src="/assets/index.js" defer></script>
+    <script type="module" src="/assets/index.js"></script>
 </body>
 
 </html>
