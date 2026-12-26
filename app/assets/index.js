@@ -80,16 +80,42 @@ document.addEventListener("click", (evt) => {
   }
 });
 
-// Focus guess input after HTMX swaps
-document.addEventListener("htmx:afterSwap", () => {
+// Focus guess input once Web Awesome finishes rendering its shadow DOM
+async function focusGuessInput() {
   const input = document.getElementById("guess-input");
-  if (input && typeof input.focus === "function") {
-    input.focus();
+  if (!input) {
+    return;
   }
+
+  await customElements.whenDefined("wa-input");
+  if (input.updateComplete) {
+    await input.updateComplete;
+  }
+
+  requestAnimationFrame(() => {
+    if (typeof input.focus === "function") {
+      input.focus();
+    }
+  });
+}
+
+function clearHtmxIndicators() {
+  document.querySelectorAll(".htmx-indicator.htmx-request").forEach((el) => {
+    el.classList.remove("htmx-request");
+  });
+}
+
+// Focus guess input and clear any stuck loading indicators after HTMX swaps
+document.addEventListener("htmx:afterSwap", () => {
+  clearHtmxIndicators();
+  focusGuessInput();
 });
+
+document.addEventListener("htmx:afterSettle", clearHtmxIndicators);
 
 // Handle HTMX response errors
 document.addEventListener("htmx:responseError", (evt) => {
+  clearHtmxIndicators();
   if (evt.detail?.elt?.id !== "guess-form") {
     const detail = evt.detail?.xhr?.statusText || "Request failed";
     showToast(`Error: ${detail}`);

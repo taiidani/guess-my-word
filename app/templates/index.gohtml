@@ -35,7 +35,7 @@
     </section>
 
     <wa-card class="glass-card">
-        <div id="guesser" class="guesser-board">
+        <div id="guesser" class="guesser-board" hx-indicator=".htmx-indicator">
             {{ template "guesser.gohtml" .Guesser }}
         </div>
     </wa-card>

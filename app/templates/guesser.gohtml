@@ -18,7 +18,7 @@
 
 {{ if not .Session.Answer }}
     <div class="guess-slot">
-        <form id="guess-form" method="POST" action="/guess" hx-post="/guess" hx-target="#guesser" hx-indicator=".htmx-indicator">
+        <form id="guess-form" method="POST" action="/guess" hx-post="/guess" hx-target="#guesser">
             {{ $commonGuess := .Session.CommonGuessPrefix }}
             <div class="guess-form__row">
                 <wa-input
