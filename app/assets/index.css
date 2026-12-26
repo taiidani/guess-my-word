@@ -558,7 +558,7 @@ body.mode-hard .guess-submit-btn::part(base) {
     gap: 1rem;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 760px) {
     .stats-columns {
         grid-template-columns: 1fr;
     }
@@ -586,12 +586,12 @@ body.mode-hard .guess-submit-btn::part(base) {
 .stat-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.55rem;
+    gap: 0.45rem;
 }
 
 .stat-tile {
     min-width: 0;
-    padding: 0.65rem 0.45rem;
+    padding: 0.65rem 0.35rem;
     border-radius: 0.65rem;
     background: var(--surface-glass-strong);
     border: 1px solid var(--surface-border);
@@ -609,12 +609,12 @@ body.mode-hard .guess-submit-btn::part(base) {
 }
 
 .stat-tile__label {
-    font-size: 0.72rem;
+    font-size: 0.66rem;
     text-transform: uppercase;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
     color: var(--text-muted);
     font-weight: 650;
-    overflow-wrap: break-word;
+    white-space: nowrap;
 }
 
 .stat-word-banner {
