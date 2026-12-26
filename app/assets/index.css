@@ -4,7 +4,7 @@
     /* Swap these with any SVG from https://www.svgbackgrounds.com/set/free-svg-backgrounds-and-patterns/ */
     --page-bg-color: light-dark(#f1f5f9, #0b1020);
     --page-bg-image: url("/assets/backgrounds/light.svg");
-    --page-bg-size: 120px 120px;
+    --page-bg-size: 80px 80px;
 
     /* Frosted translucent surfaces that keep text legible over patterned SVGs */
     --surface-glass: light-dark(
@@ -70,11 +70,27 @@
 
 /* Hard Mode Palette Shift */
 body.mode-hard {
+    --surface-glass: light-dark(
+        color-mix(in oklch, #fff1f2 86%, transparent),
+        color-mix(in oklch, #1f1118 84%, transparent)
+    );
+    --surface-glass-strong: light-dark(
+        color-mix(in oklch, #fff5f5 93%, transparent),
+        color-mix(in oklch, #1c0f15 90%, transparent)
+    );
+    --surface-subtle: light-dark(
+        color-mix(in oklch, #ffe4e6 68%, transparent),
+        color-mix(in oklch, #351622 65%, transparent)
+    );
+    --surface-border: light-dark(
+        color-mix(in oklch, #dc2626 22%, transparent),
+        color-mix(in oklch, #fb7185 24%, transparent)
+    );
     --accent-primary: light-dark(#dc2626, #fb7185);
     --accent-secondary: light-dark(#d97706, #fbbf24);
     --accent-soft: light-dark(
-        color-mix(in oklch, #ef4444 13%, #ffffff),
-        color-mix(in oklch, #e11d48 22%, #0f172a)
+        color-mix(in oklch, #ef4444 15%, #ffffff),
+        color-mix(in oklch, #e11d48 25%, #160c11)
     );
     --accent-border: light-dark(
         color-mix(in oklch, #dc2626 42%, transparent),
@@ -626,6 +642,25 @@ body.mode-hard .guess-submit-btn::part(base) {
     font-weight: 800;
     letter-spacing: 0.04em;
     color: var(--accent-primary);
+}
+
+.list-hard {
+    --surface-glass: light-dark(
+        color-mix(in oklch, #fff1f2 86%, transparent),
+        color-mix(in oklch, #1f1118 84%, transparent)
+    );
+    --surface-glass-strong: light-dark(
+        color-mix(in oklch, #fff5f5 93%, transparent),
+        color-mix(in oklch, #1c0f15 90%, transparent)
+    );
+    --surface-subtle: light-dark(
+        color-mix(in oklch, #ffe4e6 68%, transparent),
+        color-mix(in oklch, #351622 65%, transparent)
+    );
+    --surface-border: light-dark(
+        color-mix(in oklch, #dc2626 22%, transparent),
+        color-mix(in oklch, #fb7185 24%, transparent)
+    );
 }
 
 .list-hard .stat-word-banner {

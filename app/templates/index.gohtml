@@ -18,11 +18,10 @@
         <div class="hero-bar__copy">
             <h1 class="hero-bar__title">
                 {{ if eq .Mode "hard" }}
+                    <wa-icon name="fire"></wa-icon>
                     <span>Hard Mode</span>
-                    <wa-badge variant="danger" pill>Scrabble Dictionary</wa-badge>
                 {{ else }}
                     <span>Daily Word Challenge</span>
-                    <wa-badge variant="brand" pill>Binary Search</wa-badge>
                 {{ end }}
             </h1>
             <p>
